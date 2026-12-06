@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX MÉTAL EXPERTISE — Négoce Métallurgique, Aciers Spéciaux &amp; Conseil Technique</title>
+  <style>
+    :root {
+      --navy: #0f233c;
+      --navy-dark: #091626;
+      --steel: #334e68;
+      --steel-light: #486581;
+      --accent: #c84b31;
+      --accent-hover: #a83a23;
+      --bg-light: #f4f6f9;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #52606d;
+      --border: #d9e2ec;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-light);
+      line-height: 1.6;
+    }
+
+    .tricolor-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #0055a4 0% 33.33%, #ffffff 33.33% 66.66%, #ef4135 66.66% 100%);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--steel) 100%);
+      color: #ffffff;
+      padding: 18px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(9, 22, 38, 0.25);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #ffffff;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      letter-spacing: 0.3px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .hero {
+      background: linear-gradient(160deg, var(--navy-dark) 0%, var(--navy) 55%, #1d3b5c 100%);
+      color: #ffffff;
+      padding: 72px 24px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f8fafc;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      line-height: 1.18;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: #dbeafe;
+      margin-bottom: 28px;
+      max-width: 660px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      padding: 13px 22px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 12px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 26px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      padding-bottom: 10px;
+    }
+
+    .hero-specs {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    .hero-specs li strong {
+      color: #ffffff;
+    }
+
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    .section-header {
+      margin-bottom: 36px;
+    }
+
+    .section-tag {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      max-width: 740px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 26px;
+      box-shadow: 0 2px 8px rgba(15, 35, 60, 0.05);
+    }
+
+    .card h3 {
+      color: var(--navy);
+      font-size: 1.18rem;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      color: var(--text-main);
+      font-size: 0.9rem;
+    }
+
+    .card ul li {
+      margin-bottom: 6px;
+    }
+
+    .leader-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--navy);
+      border-radius: 10px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 30px;
+      align-items: start;
+      box-shadow: 0 3px 12px rgba(15, 35, 60, 0.06);
+    }
+
+    .leader-photo {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .leader-info h3 {
+      font-size: 1.4rem;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .leader-role {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .leader-info p {
+      color: var(--text-main);
+      margin-bottom: 14px;
+      font-size: 0.96rem;
+    }
+
+    .leader-highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .highlight-item {
+      background: var(--bg-light);
+      padding: 12px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .highlight-item strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(15, 35, 60, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-item.hidden {
+      display: none;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .gallery-item img:hover {
+      transform: scale(1.03);
+    }
+
+    .gallery-caption {
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: var(--text-main);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .gallery-cat {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--steel-light);
+      letter-spacing: 0.4px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+    }
+
+    .contact-details p {
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .contact-details a {
+      color: var(--navy);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .contact-details a:hover {
+      text-decoration: underline;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #bcccdc;
+      border-radius: 6px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    .form-group textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    footer {
+      background: var(--navy-dark);
+      color: #cbd5e1;
+      padding: 36px 24px;
+      margin-top: 40px;
+      border-top: 4px solid var(--navy);
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.88rem;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 22, 38, 0.9);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 78vh;
+      border-radius: 8px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-text {
+      color: #ffffff;
+      font-size: 0.95rem;
+      text-align: center;
+      max-width: 700px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: none;
+      font-size: 1.6rem;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner,
+      .leader-box,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .leader-photo {
+        max-width: 240px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="tricolor-bar"></div>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="48" height="48" rx="8" fill="#1b365d" stroke="#627d98" stroke-width="1.5"/>
+          <path d="M24 9L38 36H31.5L24 20.5L16.5 36H10L24 9Z" fill="#ffffff"/>
+          <path d="M17 30H31V34H17V30Z" fill="#c84b31"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">APEX MÉTAL EXPERTISE</span>
+          <span class="brand-sub">SASU en cours de constitution • France</span>
+        </div>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#activites">Activités</a></li>
+          <li><a href="#dirigeant">Direction</a></li>
+          <li><a href="#galerie">Sites &amp; Produits</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="status-pill">SASU en cours d'immatriculation • 78110 Le Vésinet</span>
+        <h1>Négoce de Produits Métallurgiques, Aciers Spéciaux &amp; Conseil Technique</h1>
+        <p>
+          Accompagnement industriel, sourcing européen en flux tendu et fourniture de tôles fortes,
+          aciers alliés et éléments de charpente métallique (PRS) pour les acteurs de la construction
+          et de l'industrie en France.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">Demander une étude ou cotation</a>
+          <a href="#galerie" class="btn-secondary">Voir les visuels terrain</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h2>Ancrage &amp; Coordonnées France</h2>
+        <ul class="hero-specs">
+          <li><strong>Forme juridique :</strong> SASU (en cours de constitution)</li>
+          <li><strong>Siège / Domiciliation :</strong> 131, boulevard Carnot, 78110 Le Vésinet, France</li>
+          <li><strong>Téléphone :</strong> +33 7 45 98 29 61</li>
+          <li><strong>E-mail :</strong> apex-metal-expertise@outlook.fr</li>
+          <li><strong>Modèle opérationnel :</strong> Négoce en flux tendu &amp; expertise technique</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="activites">
+    <div class="section-header">
+      <span class="section-tag">Savoir-faire métier</span>
+      <h2>Trois Pôles d'Intervention Complémentaires</h2>
+      <p>
+        Une approche orientée performance technique, traçabilité matière et réactivité logistique,
+        sans immobilisation de stock lourd au démarrage.
+      </p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>1. Produits Métallurgiques &amp; PRS</h3>
+        <p>
+          Approvisionnement et négoce de produits sidérurgiques destinés à la construction métallique,
+          à la charpente et aux ouvrages industriels.
+        </p>
+        <ul>
+          <li>Tôles fortes et tôles de construction (ex. nuances S275JR, S355J2)</li>
+          <li>Profilés reconstitués soudés (PRS) et structures métalliques</li>
+          <li>Coordination d'approvisionnement en flux tendu</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>2. Aciers Spéciaux &amp; Alliés</h3>
+        <p>
+          Fourniture de nuances techniques adaptées aux sollicitations mécaniques, thermiques ou
+          d'usinage spécifiques des ateliers et fabricants.
+        </p>
+        <ul>
+          <li>Aciers alliés de construction et mécanique (ex. 42CrMo4)</li>
+          <li>Aciers à outils et moules (ex. 1.2311, 1.2767)</li>
+          <li>Vérification des marquages, nuances et conformité matière</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>3. Conseil Technique &amp; Sourcing</h3>
+        <p>
+          Appui technico-commercial et suivi de production auprès des usines partenaires et des
+          équipes projets en France.
+        </p>
+        <ul>
+          <li>Analyse des besoins techniques et cahiers des charges</li>
+          <li>Visites de sites et suivi de fabrication / découpe</li>
+          <li>Interface logistique et transport international</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="dirigeant">
+    <div class="section-header">
+      <span class="section-tag">Direction &amp; Expérience</span>
+      <h2>Une Direction Technique &amp; Industrielle Éprouvée</h2>
+      <p>
+        Le projet est porté par un ingénieur et dirigeant cumulant plus de deux décennies d'expérience
+        dans la sidérurgie, la charpente métallique et la gestion commerciale.
+      </p>
+    </div>
+
+    <div class="leader-box">
+      <img
+        src="https://i.postimg.cc/QFFwrFrn/Messenger-creation-07C77505-34EB-41F9-B120-BF37CE3FC32F.jpg"
+        alt="Fawzi NABET sur site industriel avec casque de sécurité jaune et gilet haute visibilité"
+        class="leader-photo"
+      />
+      <div class="leader-info">
+        <h3>Fawzi NABET</h3>
+        <div class="leader-role">Fondateur &amp; Futur Président — APEX MÉTAL EXPERTISE</div>
+        <p>
+          Diplômé de l'École Nationale Supérieure des Travaux Publics (ENSTP), Fawzi NABET possède
+          <strong>21 ans d'expérience</strong> dans les métiers de l'acier, des constructions
+          métalliques et de la direction industrielle et commerciale.
+        </p>
+        <p>
+          Ancien Directeur Général de <em>Gitrama Mounchaat Fouladhia</em> et Directeur
+          Technico-Commercial chez <em>Technoacier</em>, il conjugue maîtrise des procédés
+          sidérurgiques, lecture rigoureuse des spécifications techniques et relation directe avec les
+          fournisseurs et donneurs d'ordre.
+        </p>
+
+        <div class="leader-highlights">
+          <div class="highlight-item">
+            <strong>21 ans d'expérience</strong>
+            Sidérurgie, charpente &amp; négoce
+          </div>
+          <div class="highlight-item">
+            <strong>Formation d'ingénieur</strong>
+            Diplômé de l'ENSTP
+          </div>
+          <div class="highlight-item">
+            <strong>Direction &amp; Commerce</strong>
+            Ex-DG Gitrama &amp; Dir. Tech.-Com. Technoacier
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galerie">
+    <div class="section-header">
+      <span class="section-tag">Visuels de terrain</span>
+      <h2>Sites Sidérurgiques, Procédés &amp; Matières</h2>
+      <p>
+        Aperçu de visites de sites industriels, d'opérations de transformation et de lots de tôles
+        et aciers spéciaux observés en environnement sidérurgique.
+      </p>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Toutes les photos (19)</button>
+      <button class="filter-btn" data-filter="terrain">Direction &amp; Terrain</button>
+      <button class="filter-btn" data-filter="procedes">Laminage &amp; Découpe</button>
+      <button class="filter-btn" data-filter="produits">Tôles &amp; Aciers Spéciaux</button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item" data-category="terrain">
+        <img src="https://i.postimg.cc/QFFwrFrn/Messenger-creation-07C77505-34EB-41F9-B120-BF37CE3FC32F.jpg" alt="Fawzi NABET sur site industriel avec EPI" />
+        <div class="gallery-caption">
+          <span class="gallery-cat">Direction &amp; Terrain</span>
+          <span>Présence terrain et contrôle sur site industriel</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="procedes">
+        <img src="https://i.postimg.cc/VdGpTj22/Messenger-creation-139BD88E-610B-4EA6-99A5-4CA75472BAE4.jpg" alt="Hall d'usine sidérurgique et banc de découpe" />
+        <div class="gallery-caption">
+          <span class="gallery-cat">Laminage &amp; Découpe</span>
+          <span>Hall de fabrication équipé de ponts roulants et postes de découpe</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="procedes">
+        <img src="https://i.postimg.cc/ZWW2hWSh/Messenger-creation-4C046F27-99A7-492A-A201-B9868FE1CB33.jpg" alt="Ligne de transformation industrielle à chaud" />
+        <div class="gallery-caption">
+          <span class="gallery-cat">Laminage &amp; Découpe</span>
+          <span>Ligne lourde de transformation et refroidissement en usine</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="procedes">
+        <img src="https://i.postimg.cc/Snn3pnh0/Messenger-creation-531DBC20-E933-4AE5-8FFE-C961EAEE99D8.jpg" alt="Produit sidérurgique porté au rouge sur ligne industrielle" />
+        <div class="gallery-caption">
+          <span class="gallery-cat">Laminage &amp; Découpe</span>
+          <span>Traitement thermique et chemin de rouleaux en aciérie</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="procedes">
+        <img src="https://i.postimg.cc/jLgm9zBG/Messenger-creation-5FE85350-D508-4A27-A047-3207B284D2DE.jpg" alt="Oxycoupage de tôle épaisse sur banc industriel" />
+        <div class="gallery-caption">
+          <span class="gallery-cat">Laminage &amp; Découpe</span>
+          <span>Découpe thermique de précision sur tôle de forte épaisseur</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="produits">
+        <img src="https://i.postimg.cc/xcxh7KBh/Messenger-creation-67CF3B64-DD2B-44D1-9BE6-0A48AD4E170F.jpg" alt="Parc extérieur de tôles fortes marquées" />
+        <div class="gallery-caption">
+          <span class="gallery-cat">Tôles &amp; Aciers Spéciaux</span>
+          <span>Stockage extérieur de piles de tôles fortes référencées</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="produits">
+        <img src="https://i.postimg.cc/qzbSY8WP/Messenger-creation-83856A02-5172-4C62-87A8-8EF29DFEE484.jpg" alt="Tôles épaisses alliées et nuances marquées" />
+        <div class="gallery-caption">
+          <span class="gallery-cat">Tôles &amp; Aciers Spéciaux</span>
+          <span>Lots de tôles alliées (42CrMo4, nuances spéciales) identifiées</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="produits">
+        <img src="https://i.postimg.cc/yDDtzDz5/Messenger-creation-8AF3A6CD-0A14-44A8-B96B-9BCB5E1C4D1C.jpg" alt="Piles de tôles fortes dans un hall sidérurgique" />
+        <div class="gallery-caption">
+          <span class="gallery-cat">Tôles &amp; Aciers Spéciaux</span>
+          <span>Organisation par nuance et coulée en hall de stockage</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="produits">
+        <img src="https://i.postimg.cc/PCC9kCkV/Messenger-creation-8D06CE4F-A3AA-498F-A3A8-E6EA4584FD1C.jpg" alt="Vue d'ensemble des piles de tôles en usine" />
+        <div class="gallery-caption">
+          <span class="gallery-cat">Tôles &amp; Aciers Spéciaux</span>
+          <span>Disponibilité de formats épais pour charpente et industrie</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="produits">
+        <img src="https://i.postimg.cc/rDD3LDL3/Messenger-creation-8DEA06A0-142E-42C3-AE22-C19F6608991A.jpg" alt="Marquage dimensionnel S275JR 200x1800x10000 sur tôle forte" />
+        <div class="gallery-caption">
+          <span class="gallery-cat">Tôles &amp; Aciers Spéciaux</span>
+          <span>Marquage S275JR (200x1800x10000) et traçabilité de lot</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="terrain">
+        <img src="https://i.postimg.cc/ppG47D31/Messenger-creation-93DDAB93-4E53-484D-A8B5-3E3965E4BFB5.jpg" alt="Inspection de site et environnement d'atelier" />
+        <div class="gallery-caption">
+          <span class="gallery-cat">Direction &amp; Terrain</span>
+          <span>Suivi opérationnel et évaluation des capacités de production</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="procedes">
+        <img src="https://i.postimg.cc/zyy61y14/Messenger-creation-98D7F006-23A8-42F4-8BFC-476747D1C71C.jpg" alt="Équipements industriels et zone de manutention" />
+        <div class="gallery-caption">
+          <span class="gallery-cat">Laminage &amp; Découpe</span>
+          <span>Zone de manutention et équipements de production sidérurgique</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="procedes">
+        <img src="https://i.postimg.cc/fJ2pFx1P/Messenger-creation-9C228542-9560-4202-A345-2C51E20FB68B.jpg" alt="Ligne de formage et débit d'acier en usine" />
+        <div class="gallery-caption">
+          <span class="gallery-cat">Laminage &amp; Découpe</span>
+          <span>Processus de façonnage et préparation des matières premières</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="procedes">
+        <img src="https://i.postimg.cc/PP39cm0V/Messenger-creation-9C874FAC-BDF3-4181-BD64-B51B5D325406.jpg" alt="Vue d'atelier de transformation métallurgique" />
+        <div class="gallery-caption">
+          <span class="gallery-cat">Laminage &amp; Découpe</span>
+          <span>Infrastructures industrielles dédiées aux produits plats épais</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="produits">
+        <img src="https://i.postimg.cc/mPPJGPsf/Messenger-creation-B950C5A3-97AF-4BB3-8C95-B2D7D5C00B02.jpg" alt="Empilement de tôles fortes avec références de coulée" />
+        <div class="gallery-caption">
+          <span class="gallery-cat">Tôles &amp; Aciers Spéciaux</span>
+          <span>Contrôle visuel des tranches et références de coulée</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="produits">
+        <img src="https://i.postimg.cc/jLgm9zBF/Messenger-creation-BA075170-74FB-4391-B3B6-47A4C57B2E8F.jpg" alt="Lots de tôles épaisses stockées en parc" />
+        <div class="gallery-caption">
+          <span class="gallery-cat">Tôles &amp; Aciers Spéciaux</span>
+          <span>Tôles fortes destinées aux découpes et assemblages lourds</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="produits">
+        <img src="https://i.postimg.cc/vcqkjWpw/Messenger-creation-E713F011-C93F-40AA-8383-5B2A8632BF59.jpg" alt="Nuances d'aciers spéciaux et marquages atelier" />
+        <div class="gallery-caption">
+          <span class="gallery-cat">Tôles &amp; Aciers Spéciaux</span>
+          <span>Identification des aciers spéciaux pour pièces mécaniques</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="produits">
+        <img src="https://i.postimg.cc/Tp7FSrZX/Messenger-creation-E7768424-F075-40A6-B177-6C2DD381C2DA.jpg" alt="Stockage de tôles industrielles de grande épaisseur" />
+        <div class="gallery-caption">
+          <span class="gallery-cat">Tôles &amp; Aciers Spéciaux</span>
+          <span>Gamme dimensionnelle étendue pour projets industriels</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="produits">
+        <img src="https://i.postimg.cc/FYY8QY4m/Messenger-creation-F8CAA4B4-21EB-42C2-9A82-CC10EE2AE568.jpg" alt="Brames et tôles fortes en parc sidérurgique" />
+        <div class="gallery-caption">
+          <span class="gallery-cat">Tôles &amp; Aciers Spéciaux</span>
+          <span>Suivi de disponibilité matière auprès des filières sidérurgiques</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-header">
+      <span class="section-tag">Prise de contact</span>
+      <h2>Échanger avec APEX MÉTAL EXPERTISE</h2>
+      <p>
+        Pour toute demande de renseignement technique, consultation de sourcing, partenariat
+        fournisseur/transport ou lettre d'intention dans le cadre du lancement de la SASU.
+      </p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="card contact-details">
+        <h3>Coordonnées Officielle</h3>
+        <p><strong>Société :</strong> APEX MÉTAL EXPERTISE (SASU en cours de constitution)</p>
+        <p><strong>Dirigeant :</strong> Fawzi NABET</p>
+        <p><strong>Adresse :</strong> 131, boulevard Carnot, 78110 Le Vésinet, France</p>
+        <p><strong>Téléphone :</strong> <a href="tel:+33745982961">+33 7 45 98 29 61</a></p>
+        <p><strong>E-mail :</strong> <a href="mailto:apex-metal-expertise@outlook.fr">apex-metal-expertise@outlook.fr</a></p>
+      </div>
+
+      <div class="card">
+        <h3>Formulaire Direct</h3>
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="nom">Nom / Société *</label>
+            <input type="text" id="nom" name="nom" required placeholder="Ex. Dupont Charpente SAS" />
+          </div>
+          <div class="form-group">
+            <label for="email">Votre adresse e-mail *</label>
+            <input type="email" id="email" name="email" required placeholder="contact@entreprise.fr" />
+          </div>
+          <div class="form-group">
+            <label for="objet">Objet de la demande</label>
+            <select id="objet" name="objet">
+              <option value="Négoce / Cotation produits métallurgiques">Négoce / Cotation produits métallurgiques</option>
+              <option value="Aciers spéciaux &amp; alliés">Aciers spéciaux &amp; alliés</option>
+              <option value="Conseil technique &amp; ingénierie">Conseil technique &amp; ingénierie</option>
+              <option value="Partenariat fournisseur / transport">Partenariat fournisseur / transport</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message / Précisions techniques *</label>
+            <textarea id="message" name="message" required placeholder="Précisez vos nuances, dimensions, quantités ou modalités..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Préparer l'e-mail vers Outlook</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>APEX MÉTAL EXPERTISE</strong> — SASU en cours de constitution • 131, boulevard Carnot, 78110 Le Vésinet, France
+      </div>
+      <div>
+        Tél. : +33 7 45 98 29 61 • E-mail : apex-metal-expertise@outlook.fr
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu photo">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-text" id="lightboxText"></div>
+  </div>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        galleryItems.forEach((item) => {
+          const cat = item.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxText = document.getElementById('lightboxText');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    galleryItems.forEach((item) => {
+      const img = item.querySelector('img');
+      const captionSpan = item.querySelector('.gallery-caption span:last-child');
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxText.textContent = captionSpan ? captionSpan.textContent : img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+
+    lightboxClose.addEventListener('click', () => {
+      lightbox.classList.remove('open');
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.remove('open');
+      }
+    });
+
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nom = document.getElementById('nom').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const objet = document.getElementById('objet').value;
+      const message = document.getElementById('message').value.trim();
+
+      const subject = encodeURIComponent(`[APEX MÉTAL EXPERTISE] ${objet} - ${nom}`);
+      const body = encodeURIComponent(
+        `Nom / Société : ${nom}
+E-mail : ${email}
+Objet : ${objet}
+
+Message :
+${message}`
+      );
+
+      window.location.href = `mailto:apex-metal-expertise@outlook.fr?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
